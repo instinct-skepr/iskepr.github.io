@@ -56,6 +56,7 @@ export default async function sendTelegramMessage(isManewal, massege, formData) 
                 cMessage: "",
             });
         } else {
+            console.error(result);
             notify({
                 type: "خطأ",
                 children: "للأسف حدث خطأ في الإرسال",

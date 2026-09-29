@@ -11,7 +11,7 @@ export async function generateMetadata({ params }) {
     }
 
     const title = project ? project.name : "مشروع غير موجود";
-    const description = project ? project.descript : "وصف المشروع غير موجود";
+    const description = project ? project.descript + " " + project.fullDescript : "وصف المشروع غير موجود";
     const img = "/imgs/" + project.repoName + "/1.webp";
 
     return {

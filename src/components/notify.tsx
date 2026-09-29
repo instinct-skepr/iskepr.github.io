@@ -131,7 +131,6 @@ export const notify = (props: PopupProps = {}) => {
 
     const handleClose = () => {
         if (props.easyClose === false) {
-            // لو مش عايز يقفل بسهولة → نعمل تأكيد
             const confirmRemove = notify({
                 type: "تحذير",
                 closeButName: "لا",

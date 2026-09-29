@@ -12,7 +12,7 @@ const ibm = IBM_Plex_Sans_Arabic({
 });
 
 const siteUrl = "https://skepr.me";
-const siteName = "محمد سيد | Skepr";
+const siteName = "محمد سيد | skepr";
 const authorName = "محمد سيد";
 
 export const metadata = {
@@ -22,7 +22,7 @@ export const metadata = {
         template: `%s | ${siteName}`,
     },
     description:
-        "الموقع الرسمي لمحمد سيد (Skepr) - مطور Full-Stack وتطبيقات Flutter في مصر بخبرة تبدأ من عام 2021. متخصص في بناء مشاريع وتطبيقات حديثة وسريعة تدعم المستخدم العربي.",
+        "الموقع الرسمي لمحمد سيد - مطور Full-Stack وتطبيقات Flutter في مصر بخبرة تبدأ من عام 2021. متخصص في بناء مشاريع وتطبيقات حديثة وسريعة تدعم المستخدم العربي.",
     keywords: [
         "محمد سيد",
         "محمد سكيبر",
@@ -62,7 +62,7 @@ export const metadata = {
         },
     },
     openGraph: {
-        title: "محمد سيد (Skepr) | مطور ويب وتطبيقات Flutter",
+        title: "محمد سيد | مطور ويب وتطبيقات Flutter",
         description:
             "استعراض مشاريع وخبرات محمد سيد في تطوير الويب وتطبيقات الهاتف الذكي وأدوات البرمجة مفتوحة المصدر.",
         type: "profile",
@@ -80,7 +80,7 @@ export const metadata = {
     },
     twitter: {
         card: "summary_large_image",
-        title: "محمد سيد (Skepr) | Software Developer",
+        title: "محمد سيد | Software Developer",
         description:
             "بورتفوليو محمد سيد - تطوير أنظمة الويب وتطبيقات الموبايل بأحدث التقنيات.",
         images: ["/imgs/ScreenShot.webp"],
@@ -111,7 +111,7 @@ export default function RootLayout({ children }) {
                     "@type": "ImageObject",
                     "@id": "https://skepr.me/#personImage",
                     "url": "https://skepr.me/imgs/ScreenShot.webp",
-                    "caption": "محمد سيد (Skepr)"
+                    "caption": "محمد سيد"
                 },
                 "jobTitle": "Full-Stack Software Developer",
                 "nationality": {
@@ -142,8 +142,8 @@ export default function RootLayout({ children }) {
                 "@type": "WebSite",
                 "@id": "https://skepr.me/#website",
                 "url": "https://skepr.me",
-                "name": "محمد سيد | Skepr",
-                "description": "الموقع الرسمي للمطور محمد سيد (Skepr)",
+                "name": "محمد سيد | skepr",
+                "description": "الموقع الرسمي للمطور محمد سيد",
                 "publisher": {
                     "@id": "https://skepr.me/#person"
                 },

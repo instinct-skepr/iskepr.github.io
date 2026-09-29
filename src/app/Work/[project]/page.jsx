@@ -69,7 +69,8 @@ export default function Project({ project, projects }) {
                 </div>
 
                 <Link
-                    href={project.projectURL}
+            href={project.projectURL}
+            target="_blank"
                     className="GlassBG px-10! py-2! text-[1rem] text-center bg-linear-to-tl from-[#0f01] to-[#0f03] max-md:w-full max-md:mt-5!"
                     style={{ boxShadow: "#0f01 0 0 50px 50px" }}
                 >
