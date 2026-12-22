@@ -5,45 +5,40 @@ import { notify } from "@/components/notify";
  * Telegram. The bot token lives only on the server (TELEGRAM_BOT_TOKEN), never
  * in the browser bundle.
  */
-export default async function sendTelegramMessage(isManewal, massege, formData) {
-    const { cName, cEmail, cPhone, cProject, cMessage } = isManewal ?? formData;
+export default async function sendTelegramMessage(formData) {
+    const { cName, cEmail, cPhone, cProject, cMessage } = formData || {};
 
-    if (isManewal) {
-        if (!cName || !cEmail || !cProject) {
-            notify({
-                type: "تحذير",
-                children: "من فضلك املأ الحقول المطلوبة!",
-            });
-            return false;
-        }
+    if (!cName || !cEmail || !cProject) {
+        notify({
+            type: "تحذير",
+            children: "من فضلك املأ الحقول المطلوبة!",
+        });
+        return false;
     }
 
     try {
         const res = await fetch("/api/contact", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(
-                isManewal
-                    ? { cName, cEmail, cPhone, cProject, cMessage }
-                    : { message: massege }
-            ),
+            body: JSON.stringify({ cName, cEmail, cPhone, cProject, cMessage }),
         });
 
         const result = await res.json().catch(() => ({}));
 
         if (res.ok && result.ok) {
-            if (isManewal) {
-                notify({
-                    type: "تمام",
-                    children: "تم ارسال الطلب بنجاح",
-                });
-            }
+            notify({
+                type: "تمام",
+                children: "تم ارسال الطلب بنجاح",
+            });
             return true;
         }
 
         notify({
             type: "خطأ",
-            children: "للأسف حدث خطأ في الإرسال",
+            children:
+                res.status === 429
+                    ? "بعتناه كتير في وقت قصير، جرّب تاني بعد شوية."
+                    : "للأسف حدث خطأ في الإرسال",
         });
         return false;
     } catch (error) {
