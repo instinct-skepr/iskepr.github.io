@@ -20,7 +20,7 @@ export default function Sugest({ projects, thisProj }) {
                         {project.name}
                     </h3>
                     <Image
-                        src={"/imgs/" + project.repoName + "/1.webp"}
+                        src={project.shots?.[0] || project.icon}
                         width={400}
                         height={400}
                         alt={project.name}

@@ -1,30 +1,28 @@
-import projects from "@/data/projects.json";
+import { getProject, getProjects } from "@/lib/projects";
 import Project from "./page";
+
+export const revalidate = 3600;
 
 export async function generateMetadata({ params }) {
     const { project: projectName } = await params;
-
-    const project = projects.find((proj) => proj.repoName === projectName);
+    const project = await getProject(projectName);
 
     if (!project) {
         return { title: "مشروع غير موجود" };
     }
 
-    const title = project ? project.name : "مشروع غير موجود";
-    const description = project ? project.descript + " " + project.fullDescript : "وصف المشروع غير موجود";
-    const img = "/imgs/" + project.repoName + "/1.webp";
+    const title = project.name;
+    const description = project.descript + " " + project.fullDescript;
+    const img = project.shots?.[0] || project.icon;
 
     return {
         title,
         icons: {
-            icon: "/imgs/" + project.repoName + "/icon.webp",
+            icon: project.icon,
         },
         description,
         keywords:
-            project.name +
-            project.الادوات +
-            project.fullDescript +
-            project.projectType,
+            project.name + " " + project.tools + " " + project.fullDescript,
         openGraph: {
             title,
             description,
@@ -50,10 +48,8 @@ export async function generateMetadata({ params }) {
 
 export default async function ProjectPage({ params }) {
     const { project: projectName } = await params;
+    const project = await getProject(projectName);
+    const projects = await getProjects();
 
-    const projectData = projects.find(
-        (project) => project.repoName == projectName
-    );
-
-    return <Project project={projectData} projects={projects} />;
+    return <Project project={project} projects={projects} />;
 }

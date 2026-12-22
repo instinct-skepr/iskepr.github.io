@@ -6,10 +6,13 @@ import Image from "next/image";
 import "swiper/css";
 
 export default function SimpleSwipe({ project, withVid }) {
-    let imgs = [];
-    for (let i = 1; i <= project.imgs; i++)
-        imgs.push("/imgs/" + project.repoName + "/" + i + ".webp");
-    const images = withVid ? imgs : imgs.slice(1);
+    // Screenshots come from the project repo (.skepr_res/screenshots),
+    // with the bundled images as the fallback — see src/lib/projects.js
+    let images = project.shots || [];
+    if (withVid && images.length) images = images.slice(1);
+
+    if (!images.length) return null;
+
     return (
         <Swiper
             className="w-[90%] mx-20! my-10! mb-5! max-md:mx-5!"

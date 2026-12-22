@@ -3,7 +3,6 @@ import Image from "next/image";
 import Aos from "aos";
 import "aos/dist/aos.css";
 import { useEffect } from "react";
-import TLink from "@/components/TLink";
 export default function AboutS() {
     useEffect(() => {
         Aos.init();
@@ -60,21 +59,6 @@ export default function AboutS() {
                         </p>
                     ))}
                 </div>
-            </div>
-            <div
-                className="!absolute !bottom-[9rem] !right-[15%] max-md:right-0 max-md:scale-[0.7]"
-            >
-                <TLink
-                    data-aos="fade-up"
-                    href={"/About"}
-                    type="submit"
-                    className="lightBut  text-3xl cursor-pointer"
-                    style={{
-                        boxShadow: "#125206 0 0 200px 200px",
-                    }}
-                >
-                    عني
-                </TLink>
             </div>
         </section>
     );
