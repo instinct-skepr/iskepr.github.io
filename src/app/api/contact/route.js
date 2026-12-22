@@ -10,7 +10,10 @@ import { NextResponse } from "next/server";
 
 const MAX_PER_WINDOW = 5;
 const WINDOW_MS = 10 * 60 * 1000;
+const MAX_ENTRIES = 5000;
+const SWEEP_MS = 60 * 1000;
 const hits = new Map();
+let lastSweep = 0;
 
 function clientIp(request) {
     const forwarded = request.headers.get("x-forwarded-for") || "";
@@ -18,17 +21,35 @@ function clientIp(request) {
     return ip || request.headers.get("x-real-ip") || "unknown";
 }
 
+/** Drop entries whose window has passed, at most once a minute. */
+function sweep(now) {
+    if (now - lastSweep < SWEEP_MS) return;
+    lastSweep = now;
+    for (const [key, value] of hits) {
+        if (now > value.reset) hits.delete(key);
+    }
+}
+
+/** Keep the map bounded: drop the oldest entries, never refuse service. */
+function makeRoom() {
+    if (hits.size < MAX_ENTRIES) return;
+    let excess = hits.size - MAX_ENTRIES + 1;
+    for (const key of hits.keys()) {
+        hits.delete(key);
+        if (--excess <= 0) break;
+    }
+}
+
 function overLimit(ip) {
     const now = Date.now();
+    sweep(now);
+
     const entry = hits.get(ip);
 
     if (!entry || now > entry.reset) {
+        makeRoom();
+        hits.delete(ip);
         hits.set(ip, { count: 1, reset: now + WINDOW_MS });
-        if (hits.size > 5000) {
-            for (const [key, value] of hits) {
-                if (now > value.reset) hits.delete(key);
-            }
-        }
         return false;
     }
 
