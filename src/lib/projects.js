@@ -43,24 +43,37 @@ function rawUrl(repo, branch, path) {
         .join("/")}`;
 }
 
+/**
+ * Probe one URL. Returns true (there), false (definitely not there) or null
+ * (couldn't tell: network error, 403, 429, 5xx). A transient failure must not
+ * look like "the project has no more screenshots".
+ */
 async function exists(url) {
-    try {
-        const res = await fetch(url, {
-            method: "HEAD",
-            next: { revalidate: REVALIDATE_SECONDS },
-        });
-        return res.ok;
-    } catch {
-        return false;
+    for (let attempt = 0; attempt < 2; attempt += 1) {
+        try {
+            const res = await fetch(url, {
+                method: "HEAD",
+                next: { revalidate: REVALIDATE_SECONDS },
+            });
+            if (res.ok) return true;
+            if (res.status === 404) return false;
+        } catch {
+            // fall through and retry once
+        }
     }
+    return null;
 }
 
-/** Probe every candidate at once, but keep the order of preference. */
+/** First candidate that exists; `unknown` when a probe couldn't be answered. */
 async function firstExisting(repo, branch, paths) {
     const urls = paths.map((path) => rawUrl(repo, branch, path));
     const results = await Promise.all(urls.map((url) => exists(url)));
+
     const index = results.indexOf(true);
-    return index === -1 ? null : urls[index];
+    if (index !== -1) return { url: urls[index], unknown: false };
+
+    // Every candidate said no, but only a definite 404 is an answer.
+    return { url: null, unknown: results.includes(null) };
 }
 
 function findIcon(repo, branch) {
@@ -77,6 +90,9 @@ function findIcon(repo, branch) {
  * Screenshot files, in numeric order. Numbering gaps are tolerated up to
  * MISS_LIMIT in a row, and the scan stops at MAX_SHOTS so a repo that never
  * numbers its screenshots can't turn into an endless probe.
+ *
+ * Returns null when a probe couldn't be answered: a truncated list would be
+ * worse than no list, so the caller falls back to the bundled screenshots.
  */
 async function findShots(repo, branch) {
     const shots = [];
@@ -87,8 +103,9 @@ async function findShots(repo, branch) {
             (ext) => `${RES_DIR}/screenshots/${n}.${ext}`
         );
         const found = await firstExisting(repo, branch, candidates);
-        if (found) {
-            shots.push(found);
+        if (found.unknown) return null;
+        if (found.url) {
+            shots.push(found.url);
             misses = 0;
         } else {
             misses += 1;
@@ -198,11 +215,17 @@ async function resolveAssets(project) {
         }
     }
 
-    const [icon, shots] = await Promise.all([
+    const [iconProbe, shots] = await Promise.all([
         findIcon(project.repo, branch),
         findShots(project.repo, branch),
     ]);
-    return { icon, shots };
+
+    // A probe that couldn't be answered leaves the bundled set in place, which
+    // is complete, instead of showing a list that was cut short by a blip.
+    return {
+        icon: iconProbe.unknown ? null : iconProbe.url,
+        shots: shots || [],
+    };
 }
 
 /** Latest release of an app project: version + direct APK link. */
