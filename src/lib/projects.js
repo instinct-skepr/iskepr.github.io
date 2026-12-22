@@ -11,11 +11,17 @@ import projectsData from "@/data/projects.json";
  * browser never talks to GitHub and needs no token. Change an icon in the
  * project repo and the site picks it up on the next revalidation.
  *
- * The files are found by probing raw.githubusercontent.com with HEAD requests
- * instead of listing the repository through the REST API: raw is a CDN with no
- * per-hour rate limit, so a page render can't be starved by the 60/hour
- * unauthenticated API budget (that starvation was what left the project pages
- * on the bundled images while the home page had the repo ones).
+ * Two ways to find those files, in this order:
+ *
+ * 1. Repository metadata (the git trees API) when GITHUB_TOKEN is present in the
+ *    build environment. That lists the folder once, so the real file set decides
+ *    what a project has: no numbering gaps, no cap, no guessing.
+ * 2. HEAD probes against raw.githubusercontent.com when there is no token. Raw
+ *    is a CDN with no per-hour limit, so a token-less build can't be starved by
+ *    the 60/hour anonymous API budget (that starvation is what once left the
+ *    project pages on the bundled images while the home page had the repo ones).
+ *    Probing has to bound itself, so it tolerates gaps and stops at a cap; that
+ *    is a fallback limit, not a statement about how many screenshots a repo has.
  */
 
 const REVALIDATE_SECONDS = 3600;
@@ -100,6 +106,105 @@ function bundledShots(project) {
     return shots;
 }
 
+/** True when the build has a GitHub token, so the API isn't rate limited. */
+function hasToken() {
+    return Boolean(process.env.GITHUB_TOKEN);
+}
+
+/** Every file path in the repo, or null when the listing isn't available. */
+async function listRepoFiles(repo, branch) {
+    try {
+        const res = await fetch(
+            `https://api.github.com/repos/${repo}/git/trees/${encodeURIComponent(
+                branch
+            )}?recursive=1`,
+            {
+                headers: {
+                    Accept: "application/vnd.github+json",
+                    Authorization: `Bearer ${process.env.GITHUB_TOKEN}`,
+                },
+                next: { revalidate: REVALIDATE_SECONDS },
+            }
+        );
+        if (!res.ok) return null;
+        const data = await res.json();
+        if (!Array.isArray(data.tree)) return null;
+        return data.tree
+            .filter((node) => node.type === "blob")
+            .map((node) => node.path);
+    } catch {
+        return null;
+    }
+}
+
+function isImage(path) {
+    return IMAGE_EXT.includes(path.split(".").pop().toLowerCase());
+}
+
+/** The number in the file name, so 10 sorts after 9. */
+function fileNumber(path) {
+    const match = path.split("/").pop().match(/(\d+)/);
+    return match ? parseInt(match[1], 10) : Number.MAX_SAFE_INTEGER;
+}
+
+/**
+ * Icon and every screenshot from a real file listing.
+ * Nothing here caps the count or assumes the numbering is contiguous.
+ */
+function pickFromFiles(files, repo, branch) {
+    const inRes = files.filter((path) => path.startsWith(`${RES_DIR}/`));
+
+    const iconPath = ICON_NAMES.flatMap((name) =>
+        IMAGE_EXT.map((ext) => `${RES_DIR}/${name}.${ext}`)
+    ).find((candidate) =>
+        inRes.some((path) => path.toLowerCase() === candidate.toLowerCase())
+    );
+
+    const actualIcon =
+        inRes.find(
+            (path) =>
+                iconPath && path.toLowerCase() === iconPath.toLowerCase()
+        ) || null;
+
+    const shots = inRes
+        .filter(
+            (path) =>
+                path.startsWith(`${RES_DIR}/screenshots/`) &&
+                path !== actualIcon &&
+                isImage(path)
+        )
+        .sort((a, b) => fileNumber(a) - fileNumber(b) || a.localeCompare(b))
+        .map((path) => rawUrl(repo, branch, path));
+
+    return {
+        icon: actualIcon ? rawUrl(repo, branch, actualIcon) : null,
+        shots,
+    };
+}
+
+/** Where a project's images come from: metadata first, probing as fallback. */
+async function resolveAssets(project) {
+    const branch = project.branch || "main";
+
+    if (!project.repo || project.private) {
+        return { icon: null, shots: [] };
+    }
+
+    if (hasToken()) {
+        const files = await listRepoFiles(project.repo, branch);
+        if (files) {
+            const picked = pickFromFiles(files, project.repo, branch);
+            if (picked.icon || picked.shots.length) return picked;
+        }
+    }
+
+    const [icon, shots] = await Promise.all([
+        findIcon(project.repo, branch),
+        findShots(project.repo, branch),
+    ]);
+    return { icon, shots };
+}
+
 /** Latest release of an app project: version + direct APK link. */
 async function getRelease(project) {
     if (!project.download || !project.repo) return null;
@@ -145,13 +250,7 @@ async function enrichCard(project) {
         shots: bundledShots(project),
     };
 
-    let icon = null;
-    let shots = [];
-
-    if (project.repo && !project.private) {
-        icon = await findIcon(project.repo, branch);
-        shots = await findShots(project.repo, branch);
-    }
+    const { icon, shots } = await resolveAssets(project);
 
     const release = await getRelease(project);
 
