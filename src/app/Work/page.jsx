@@ -5,12 +5,12 @@ import TLink from "@/components/TLink";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
 import { CodeXml } from "lucide-react";
-import { getProjects } from "@/lib/projects";
+import { getProjectCards } from "@/lib/projects";
 
 export const revalidate = 3600;
 
 export default async function Work() {
-    const projects = await getProjects();
+    const projects = await getProjectCards();
 
     return (
         <div className="page">

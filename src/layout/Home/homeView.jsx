@@ -84,7 +84,12 @@ export default function HomeView({ projects }) {
                 className="links flex flex-col-reverse gap-2 fixed z-20 right-7 top-[30%] transform translate-y-1/2"
             >
                 {links.map((link, i) => (
-                    <a href={link.link} target="_blank" key={i}>
+                    <a
+                        href={link.link}
+                        target="_blank"
+                        key={i}
+                        aria-label={link.name || link.img.split("/").pop().replace(".svg", "")}
+                    >
                         <Image src={link.img} alt="" width={30} height={30} />
                     </a>
                 ))}

@@ -9,7 +9,7 @@ export default function SimpleSwipe({ project, withVid }) {
     // Screenshots come from the project repo (.skepr_res/screenshots),
     // with the bundled images as the fallback — see src/lib/projects.js
     let images = project.shots || [];
-    if (withVid && images.length) images = images.slice(1);
+    if (!withVid && images.length) images = images.slice(1);
 
     if (!images.length) return null;
 

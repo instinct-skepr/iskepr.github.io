@@ -1,10 +1,27 @@
 [
-    { "link": "https://www.facebook.com/iskepr/", "img": "/svg/facebook.svg" },
     {
+        "name": "فيسبوك",
+        "link": "https://www.facebook.com/iskepr/",
+        "img": "/svg/facebook.svg"
+    },
+    {
+        "name": "إنستجرام",
         "link": "https://www.instagram.com/itskepr/",
         "img": "/svg/instagram.svg"
     },
-    { "link": "https://www.youtube.com/@iskepr/", "img": "/svg/youtube.svg" },
-    { "link": "https://t.me/Iskepr", "img": "/svg/telegram.svg" },
-    { "link": "https://github.com/iskepr", "img": "/svg/github.svg" }
+    {
+        "name": "يوتيوب",
+        "link": "https://www.youtube.com/@iskepr/",
+        "img": "/svg/youtube.svg"
+    },
+    {
+        "name": "تيليجرام",
+        "link": "https://t.me/Iskepr",
+        "img": "/svg/telegram.svg"
+    },
+    {
+        "name": "جيت هب",
+        "link": "https://github.com/iskepr",
+        "img": "/svg/github.svg"
+    }
 ]

@@ -11,7 +11,12 @@ export default function Footer() {
             </h2>
             <div className="links flex gap-2">
                 {links.map((link, i) => (
-                    <a href={link.link} target="_blank" key={i}>
+                    <a
+                        href={link.link}
+                        target="_blank"
+                        key={i}
+                        aria-label={link.name || link.img.split("/").pop().replace(".svg", "")}
+                    >
                         <Image src={link.img} alt="" width={35} height={35} />
                     </a>
                 ))}
