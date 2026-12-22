@@ -1,12 +1,8 @@
 import TLink from "@/components/TLink";
 import Image from "next/image";
 
-export default function Sugest({ projects, thisProj }) {
-    const filteredProjects = projects.filter(
-        (project) => project.repoName !== thisProj.repoName
-    );
-    const randomIndex = Math.floor(Math.random() * filteredProjects.length);
-    const project = filteredProjects[randomIndex];
+export default function Sugest({ project }) {
+    if (!project) return null;
 
     return (
         <div className="flex items-center justify-center flex-col h-[85vh] !mx-20 !pt-10 max-md:h-fit max-md:!mb-5 max-md:!mx-5">

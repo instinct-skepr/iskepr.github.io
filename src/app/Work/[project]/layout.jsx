@@ -1,4 +1,4 @@
-import { getProject, getProjectCards } from "@/lib/projects";
+import { getNextProjectCard, getProject } from "@/lib/projects";
 import Project from "./page";
 
 export const revalidate = 3600;
@@ -46,23 +46,12 @@ export async function generateMetadata({ params }) {
     };
 }
 
-/** The suggestion block only needs card fields, not READMEs or releases. */
-function toCard(project) {
-    return {
-        repoName: project.repoName,
-        name: project.name,
-        descript: project.descript,
-        icon: project.icon,
-        shots: project.shots?.slice(0, 1) || [],
-    };
-}
-
 export default async function ProjectPage({ params }) {
     const { project: projectName } = await params;
     const project = await getProject(projectName);
 
-    // Unknown project: don't spend a GitHub round trip on the suggestion list.
-    const cards = project ? await getProjectCards() : [];
+    // Unknown project: don't spend any lookups on the suggestion block.
+    const suggestion = project ? await getNextProjectCard(projectName) : null;
 
-    return <Project project={project} projects={cards.map(toCard)} />;
+    return <Project project={project} suggestion={suggestion} />;
 }

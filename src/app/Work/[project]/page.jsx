@@ -12,7 +12,7 @@ import Swipe from "./layout/swipe";
 import Desc from "./layout/desc";
 import Sugest from "./layout/sugest";
 
-export default function Project({ project, projects }) {
+export default function Project({ project, suggestion }) {
     useEffect(() => {
         Aos.init();
     }, []);
@@ -87,7 +87,7 @@ export default function Project({ project, projects }) {
                 className="flex flex-col justify-between max-md:min-h-fit!"
                 data-aos="fade-up"
             >
-                <Sugest projects={projects} thisProj={project} />
+                <Sugest project={suggestion} />
                 <Footer />
             </section>
         </div>
