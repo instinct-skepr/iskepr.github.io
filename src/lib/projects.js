@@ -22,7 +22,13 @@ const REVALIDATE_SECONDS = 3600;
 const RES_DIR = ".skepr_res";
 const ICON_NAMES = ["icon", "logo", "app_icon", "app-icon"];
 const IMAGE_EXT = ["webp", "png", "jpg", "jpeg"];
-const MAX_SHOTS = 12;
+// Screenshots are numbered 1..N, the numbering the repos already use.
+const MAX_SHOTS = 20;
+// Tolerate a couple of gaps in the numbering before treating the list as done.
+const MISS_LIMIT = 3;
+
+/** Lower and upper case spellings, since repo files are not normalised. */
+const EXTENSIONS = IMAGE_EXT.flatMap((ext) => [ext, ext.toUpperCase()]);
 
 function rawUrl(repo, branch, path) {
     return `https://raw.githubusercontent.com/${repo}/${branch}/${path
@@ -43,31 +49,35 @@ async function exists(url) {
     }
 }
 
+/** Probe every candidate at once, but keep the order of preference. */
 async function firstExisting(repo, branch, paths) {
-    for (const path of paths) {
-        const url = rawUrl(repo, branch, path);
-        if (await exists(url)) return url;
-    }
-    return null;
+    const urls = paths.map((path) => rawUrl(repo, branch, path));
+    const results = await Promise.all(urls.map((url) => exists(url)));
+    const index = results.indexOf(true);
+    return index === -1 ? null : urls[index];
 }
 
 function findIcon(repo, branch) {
     const candidates = [];
     for (const name of ICON_NAMES) {
-        for (const ext of IMAGE_EXT) {
+        for (const ext of EXTENSIONS) {
             candidates.push(`${RES_DIR}/${name}.${ext}`);
         }
     }
     return firstExisting(repo, branch, candidates);
 }
 
-/** Screenshot files, stopping after two missing numbers in a row. */
+/**
+ * Screenshot files, in numeric order. Numbering gaps are tolerated up to
+ * MISS_LIMIT in a row, and the scan stops at MAX_SHOTS so a repo that never
+ * numbers its screenshots can't turn into an endless probe.
+ */
 async function findShots(repo, branch) {
     const shots = [];
     let misses = 0;
 
-    for (let n = 1; n <= MAX_SHOTS && misses < 2; n += 1) {
-        const candidates = IMAGE_EXT.map(
+    for (let n = 1; n <= MAX_SHOTS && misses < MISS_LIMIT; n += 1) {
+        const candidates = EXTENSIONS.map(
             (ext) => `${RES_DIR}/screenshots/${n}.${ext}`
         );
         const found = await firstExisting(repo, branch, candidates);
