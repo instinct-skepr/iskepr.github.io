@@ -1,13 +1,17 @@
 import Image from "next/image";
 import Loader from "@/components/loader";
 
-import projects from "@/data/projects.json";
 import TLink from "@/components/TLink";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
 import { CodeXml } from "lucide-react";
+import { getProjectCards } from "@/lib/projects";
 
-export default function Work() {
+export const revalidate = 3600;
+
+export default async function Work() {
+    const projects = await getProjectCards();
+
     return (
         <div className="page">
             <Loader titles={["أعمالي"]} />
@@ -32,7 +36,7 @@ export default function Work() {
                             className="block relative w-full h-70"
                         >
                             <Image
-                                src={"/imgs/" + project.repoName + "/1.webp"}
+                                src={project.shots?.[0] || project.icon}
                                 width={240}
                                 height={240}
                                 alt={project.name}

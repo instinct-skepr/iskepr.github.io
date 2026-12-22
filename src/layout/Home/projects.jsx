@@ -1,7 +1,6 @@
 import Image from "next/image";
 
 import TLink from "@/components/TLink";
-import projects from "@/data/projects.json";
 
 import { Swiper, SwiperSlide } from "swiper/react";
 import { EffectCoverflow, Autoplay } from "swiper/modules";
@@ -9,13 +8,13 @@ import "swiper/css";
 import "swiper/css/effect-coverflow";
 import "swiper/css/pagination";
 
-export default function Projects() {
+export default function Projects({ projects = [] }) {
     return (
         <>
             <div className="prev w-70 h-50 sticky top-50 right-[50%] transform translate-x-1/2 overflow-hidden hidden">
                 {projects.map((project, i) => (
                     <Image
-                        src={"/imgs/" + project.repoName + "/1.webp"}
+                        src={project.shots?.[0] || project.icon}
                         key={i}
                         alt={project.name}
                         width={100}
@@ -87,11 +86,7 @@ export default function Projects() {
                         >
                             <div className="rounded-5xl">
                                 <Image
-                                    src={
-                                        "/imgs/" +
-                                        project.repoName +
-                                        "/icon.webp"
-                                    }
+                                    src={project.icon}
                                     alt={project.name}
                                     width={300}
                                     height={300}

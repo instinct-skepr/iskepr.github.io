@@ -66,7 +66,7 @@ export default function Contact() {
                         className="flex flex-col gap-5 relative"
                         onSubmit={(e) => {
                             e.preventDefault();
-                            sendTelegramMessage(true, "", formData);
+                            sendTelegramMessage(formData);
                         }}
                     >
                         {filds.map((fild, i) => (
