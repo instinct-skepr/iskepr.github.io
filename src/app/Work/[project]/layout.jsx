@@ -13,7 +13,10 @@ export async function generateMetadata({ params }) {
 
     const title = project.name;
     const description = project.descript + " " + project.fullDescript;
-    const img = project.shots?.[0] || project.icon;
+    // A pre-rendered 1200x630 JPEG per project (public/imgs/og). Falls back to
+    // the icon for a project that does not have one yet: social platforms do
+    // not reliably render the WebP screenshots as a preview.
+    const img = project.ogImage || project.icon;
 
     return {
         title,
