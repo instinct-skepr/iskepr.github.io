@@ -2,12 +2,7 @@ import Header from "@/components/header";
 import Image from "next/image";
 import Link from "next/link";
 
-/**
- * Hero. The name sits in the flow above the portrait instead of being an SVG
- * laid across the photo, so it never covers his face and never runs off the
- * edge on a phone. Positioning line and the two calls to action live here
- * because this is the only screen a visitor is guaranteed to see.
- */
+// الهيرو: الاسم فوق الصورة عشان ما يغطيش وشه ولا يخرج بره الشاشة في الموبايل
 export default function First() {
     return (
         <section id="first" className="relative">
