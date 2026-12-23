@@ -2,20 +2,12 @@
 
 import Image from "next/image";
 
-/**
- * Screenshot strip for a project page.
- *
- * Every screenshot the project has is rendered, in the order the repo lists
- * them, and the row scrolls sideways. The card width follows the number of
- * screenshots: one or two grow to fill the row instead of leaving a hole, and
- * a single screenshot is never stretched across the whole page.
- */
+// شريط سكرينشوتس المشروع: بيعرض كل الصور بترتيب الريبو وعرض الكارت بيتبع عددهم
 export default function SimpleSwipe({ project, withVid }) {
-    // Screenshots come from the project repo (.skepr_res/screenshots),
-    // with the bundled images as the fallback — see src/lib/projects.js
+    // الصور من ريبو المشروع ولو مفيش بنرجع لصور الموقع
     let images = project.shots || [];
 
-    // The hero already shows the first screenshot when there is no video.
+    // الهيرو بيعرض أول صورة لما مفيش فيديو
     if (!withVid && images.length) images = images.slice(1);
 
     if (!images.length) return null;
@@ -25,6 +17,10 @@ export default function SimpleSwipe({ project, withVid }) {
             ? "w-[88%] sm:w-[68%] lg:w-[56%]"
             : images.length === 2
             ? "w-[48%] sm:w-[47%] lg:w-[46%]"
+            : images.length === 3
+            ? "w-[46%] sm:w-[30%] lg:w-[31%]"
+            : images.length === 4
+            ? "w-[46%] sm:w-[30%] lg:w-[23%]"
             : "w-[46%] sm:w-[30%] lg:w-[18.5%]";
 
     const alignment = images.length <= 2 ? "justify-center" : "justify-start";
@@ -32,6 +28,9 @@ export default function SimpleSwipe({ project, withVid }) {
     return (
         <div className="w-[90%] max-w-full mx-20! my-10! mb-5! max-md:mx-5!">
             <div
+                tabIndex={0}
+                role="region"
+                aria-label={`سكرينشوتس ${project.name}`}
                 className={`flex gap-3 overflow-x-auto pb-3 snap-x snap-mandatory ${alignment}`}
                 style={{ scrollbarWidth: "thin" }}
             >
