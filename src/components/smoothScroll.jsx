@@ -5,11 +5,7 @@ import { useEffect, useState } from "react";
 
 const REDUCE_MOTION = "(prefers-reduced-motion: reduce)";
 
-/**
- * Smooth scrolling, off when the visitor asked for reduced motion. Lenis
- * hijacks the scroll, so it is the one motion feature that has to opt out
- * rather than just run slower.
- */
+// سكرول ناعم، بيتقفل لما الزائر يطلب تقليل الحركة
 export default function SmoothScroll({ children }) {
     const [reduced, setReduced] = useState(false);
 
