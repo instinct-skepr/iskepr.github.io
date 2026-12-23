@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
-/** Stack pills, capped so a card never turns into a wall of words. */
+// تاجات الأدوات، متحددة بعدد عشان الكارت ما يبقاش كلام كتير
 export function tools(project, max = 5) {
     return (project.tools || "")
         .split(" ")
@@ -9,7 +9,7 @@ export function tools(project, max = 5) {
         .slice(0, max);
 }
 
-/** Grid card: one project, used on the home page and on /Work. */
+// كارت مشروع واحد، مستخدم في الرئيسية وفي /Work
 export default function ProjectCard({ project }) {
     return (
         <Link
@@ -19,7 +19,7 @@ export default function ProjectCard({ project }) {
             <div className="relative h-52 w-full overflow-hidden">
                 <Image
                     src={project.shots?.[0] || project.icon}
-                    alt={`${project.name}، ${project.descript}`}
+                    alt=""
                     width={640}
                     height={360}
                     className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.04]"

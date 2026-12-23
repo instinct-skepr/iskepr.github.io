@@ -2,12 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { tools } from "@/components/projectCard";
 
-/**
- * Featured project row: a full-width block that shows the work itself
- * (screenshot, what it is, the stack) instead of a card in a carousel.
- * `flip` puts the image on the other side so two rows in a row do not look
- * like a list of identical blocks.
- */
+// صف المشروع المميز بعرض الصفحة، وflip بيحط الصورة في الناحية التانية
 export default function FeaturedProject({ project, flip = false }) {
     return (
         <Link
@@ -22,7 +17,7 @@ export default function FeaturedProject({ project, flip = false }) {
                 >
                     <Image
                         src={project.shots?.[0] || project.icon}
-                        alt={`${project.name}، ${project.descript}`}
+                        alt=""
                         width={900}
                         height={600}
                         className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
