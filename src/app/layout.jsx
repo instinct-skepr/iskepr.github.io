@@ -4,8 +4,7 @@ import "@/scss/Main.scss";
 import Script from "next/script";
 import SmoothScroll from "@/components/smoothScroll";
 
-// Only the weights the site actually uses. Every weight here becomes a
-// preloaded woff2 in the critical path, for both the latin and arabic subsets.
+// أوزان الخطوط اللي الموقع بيستخدمها بس، وكل وزن هنا بيتحمل مع أول الصفحة
 const ibm = IBM_Plex_Sans_Arabic({
     variable: "--font-ibm-sans",
     subsets: ["latin", "arabic"],
