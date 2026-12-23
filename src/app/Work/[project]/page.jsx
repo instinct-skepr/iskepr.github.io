@@ -1,5 +1,5 @@
 "use client";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import Aos from "aos";
@@ -11,9 +11,15 @@ import Swipe from "./layout/swipe";
 import Desc from "./layout/desc";
 import Sugest from "./layout/sugest";
 
+const REDUCE_MOTION = "(prefers-reduced-motion: reduce)";
+
 export default function Project({ project, suggestion }) {
+    const [reduceMotion, setReduceMotion] = useState(false);
+
     useEffect(() => {
-        Aos.init();
+        const reduce = window.matchMedia(REDUCE_MOTION).matches;
+        setReduceMotion(reduce);
+        Aos.init({ disable: () => reduce });
     }, []);
 
     if (!project)
@@ -33,8 +39,8 @@ export default function Project({ project, suggestion }) {
                             project.videoLink
                         }
                         className="w-full"
-                        autoPlay
-                        loop
+                        autoPlay={!reduceMotion}
+                        loop={!reduceMotion}
                     />
                 ) : (
                     <Image
