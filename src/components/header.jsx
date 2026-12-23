@@ -11,7 +11,7 @@ export default function Header() {
     const pathname = usePathname();
 
     return (
-        <header className="relative z-30 flex w-full items-center justify-between gap-4 bg-linear-to-b from-black/60 to-transparent px-6 py-5 text-base font-bold max-md:px-4">
+        <header className="sticky top-0 z-30 flex w-full items-center justify-between gap-4 bg-linear-to-b from-black/60 to-transparent px-6 py-5 text-base font-bold max-md:px-4">
             <Link
                 href="/"
                 className="font-[za3tar] text-2xl text-white transition-colors hover:text-(--lightgreen)"
