@@ -1,4 +1,5 @@
 @use "./components.scss";
+
 :root {
     --background: #171717;
     --foreground: #ffffff;
@@ -16,14 +17,17 @@ button {
 .GlassBG:hover {
     border: 1px solid #fff5;
 }
+
+/* 100% not 100vw: a 100vw box is 15px wider than the page once a vertical
+   scrollbar exists, which is what put a horizontal scrollbar on every page. */
 .page {
-    width: 100vw;
-    height: 100vh;
+    width: 100%;
+    min-height: 100vh;
 }
 
 input,
 textarea {
-    background-color: none;
+    background: none;
     padding: 5px;
     border-bottom: 1px solid grey;
 }
@@ -33,11 +37,6 @@ textarea:focus {
     outline: none;
 }
 
-header {
-    a:hover {
-        scale: 1.1;
-    }
-}
 section {
     min-height: 100vh;
 }
@@ -51,27 +50,56 @@ hr {
         background: url("/imgs/back.webp");
         background-position: center;
         background-size: cover;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
 
-        .ImageName {
-            animation: flyt 3s ease-in infinite alternate-reverse;
+        .hero-copy {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.1rem;
+            padding: 0.5rem 1.25rem 0;
+            text-align: center;
+        }
+
+        .hero-name {
+            width: min(560px, 72vw);
+            height: auto;
         }
 
         .me {
-            width: 100%;
-            height: calc(100% - 95px);
+            position: relative;
+            flex: 1 1 auto;
+            min-height: 0;
             display: flex;
             justify-content: center;
-            align-items: center;
-            position: relative;
+            align-items: flex-end;
 
             img {
-                height: 97%;
-                padding-right: 50px;
+                height: 100%;
                 width: auto;
-                position: absolute;
-                bottom: 0;
+                max-width: 90%;
+                object-fit: contain;
+                object-position: bottom;
             }
         }
+    }
+    #first::after {
+        content: "";
+        position: absolute;
+        inset: 0 0 auto 0;
+        height: 68%;
+        background: linear-gradient(
+            180deg,
+            rgba(23, 23, 23, 0.92) 0%,
+            rgba(23, 23, 23, 0.55) 45%,
+            rgba(23, 23, 23, 0) 100%
+        );
+        z-index: 1;
+        pointer-events: none;
     }
     #first::before {
         content: "";
@@ -82,6 +110,7 @@ hr {
         bottom: 0;
         left: 0;
         z-index: 1;
+        pointer-events: none;
     }
 
     // Contact
@@ -113,19 +142,13 @@ hr {
         transform: translateY(-10px);
     }
 }
-
-@keyframes flyt {
-    to {
-        transform: translateY(-10px);
-    }
-}
 @keyframes flyb {
     to {
         bottom: 10px;
     }
 }
 
-// project
+// project page hero
 .topvid::before {
     content: "";
     width: 100%;
@@ -135,25 +158,4 @@ hr {
     left: 0;
     background: linear-gradient(to left, #171717 0, #0000 56%),
         linear-gradient(to top, #171717 0, #0000 56%);
-}
-
-// projects
-.noise {
-    background: linear-gradient(180deg, #0f03, #0000);
-}
-.noise::before {
-    content: "";
-    background-repeat: repeat;
-    background: linear-gradient(
-            180deg,
-            rgba(0, 0, 0, 0) 0%,
-            rgba(0, 0, 0, 0.5) 100%
-        ),
-        url("/imgs/noise.png");
-    opacity: 0.1;
-    position: absolute;
-    height: 100%;
-    width: 100%;
-    top: 0;
-    left: 0;
 }

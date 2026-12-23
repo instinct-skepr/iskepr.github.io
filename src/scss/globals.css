@@ -2,19 +2,42 @@
 
 @font-face {
     font-family: "za3tar";
-    src: url("/Fonts/زعتر.otf");
+    src: url("/Fonts/زعتر.otf") format("opentype");
+    font-display: swap;
 }
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    transition: 0.3s ease-in-out all;
 }
+
 html {
     scroll-behavior: smooth;
 }
+
 body {
     color: var(--foreground);
     background-color: var(--background);
     font-family: var(--font-ibm-sans);
+    -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+    outline: 2px solid #ffffffb3;
+    outline-offset: 3px;
+}
+
+/* Motion is decoration here: honour the system setting everywhere. */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+    }
 }
