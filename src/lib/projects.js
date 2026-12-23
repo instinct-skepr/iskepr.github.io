@@ -1,28 +1,7 @@
 import projectsData from "@/data/projects.json";
 
-/**
- * Project assets (icon + screenshots) come from each project's own repo,
- * from the `.skepr_res` folder:
- *
- *   <repo>/.skepr_res/icon.webp
- *   <repo>/.skepr_res/screenshots/1.webp, 2.webp, ...
- *
- * Everything is resolved on the server at build/revalidate time, so the
- * browser never talks to GitHub and needs no token. Change an icon in the
- * project repo and the site picks it up on the next revalidation.
- *
- * Two ways to find those files, in this order:
- *
- * 1. Repository metadata (the git trees API) when GITHUB_TOKEN is present in the
- *    build environment. That lists the folder once, so the real file set decides
- *    what a project has: no numbering gaps, no cap, no guessing.
- * 2. HEAD probes against raw.githubusercontent.com when there is no token. Raw
- *    is a CDN with no per-hour limit, so a token-less build can't be starved by
- *    the 60/hour anonymous API budget (that starvation is what once left the
- *    project pages on the bundled images while the home page had the repo ones).
- *    Probing has to bound itself, so it tolerates gaps and stops at a cap; that
- *    is a fallback limit, not a statement about how many screenshots a repo has.
- */
+// بيانات المشروع بتتحل من ريبو المشروع (.skepr_res) ومعاها README وآخر إصدار
+
 
 const REVALIDATE_SECONDS = 3600;
 const RES_DIR = ".skepr_res";
