@@ -1,30 +1,15 @@
-"use client";
-import { useRouter, usePathname } from "next/navigation";
+import Link from "next/link";
 
+/**
+ * Internal link. Navigation is plain Next.js routing: the old version showed a
+ * full-screen overlay and waited 300ms before pushing, which delayed every
+ * click and broke ctrl/cmd+click. `title` is still accepted so call sites that
+ * pass it keep working; it is not used.
+ */
 export default function TLink({ href, children, title, ...props }) {
-    const router = useRouter();
-    const pathname = usePathname();
-    const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-
-    const handleClick = async (e) => {
-        e.preventDefault();
-        if (pathname === href) return;
-
-        const loader = document.getElementById("loader");
-        const titleEl = document.querySelector("#loader .titles h1");
-        titleEl.innerHTML = title || "";
-        loader.style.display = "flex";
-        await sleep(100);
-        loader.style.opacity = "1";
-
-        await sleep(200);
-        router.push(href);
-        window.scrollTo(0, 0);
-    };
-
     return (
-        <a href={href} onClick={handleClick} {...props}>
+        <Link href={href} {...props}>
             {children}
-        </a>
+        </Link>
     );
 }
