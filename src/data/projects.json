@@ -13,7 +13,9 @@
         "imgs": 6,
         "tools": "Dart Flutter GithubAPI",
         "date": "١٧ شعبان ١٤٤٦ هـ",
-        "download": "app.apk"
+        "download": "app.apk",
+        "ogImage": "/imgs/og/Mogremeto.jpg",
+        "featured": 2
     },
     {
         "name": "لغة الف",
@@ -28,7 +30,8 @@
         "videoLink": "alif.mp4",
         "imgs": 3,
         "tools": "HTML CSS JS Subapase",
-        "date": "١ ربيع الآخر ١٤٤٦ هـ"
+        "date": "١ ربيع الآخر ١٤٤٦ هـ",
+        "ogImage": "/imgs/og/AlifWebsite.jpg"
     },
     {
         "name": "حُضور",
@@ -44,7 +47,9 @@
         "imgs": 8,
         "tools": "Dart Flutter BloC Hive Subapase RealTime OneSignal GPS",
         "date": "٢٢ شوال ١٤٤٧ هـ",
-        "download": "hodor.apk"
+        "download": "hodor.apk",
+        "ogImage": "/imgs/og/Hodor.jpg",
+        "featured": 1
     },
     {
         "name": "تتبيلة",
@@ -59,7 +64,8 @@
         "videoLink": null,
         "tools": "HTML CSS JS Supabase",
         "imgs": 4,
-        "date": "١ ربيع الآخر ١٤٤٦ هـ"
+        "date": "١ ربيع الآخر ١٤٤٦ هـ",
+        "ogImage": "/imgs/og/Tatbela.jpg"
     },
     {
         "name": "مُحرر طيف",
@@ -75,7 +81,8 @@
         "imgs": 4,
         "tools": "Dart Flutter Android ProcessManagement",
         "date": "٢٢ ربيع الاول ١٤٤٧ هـ",
-        "download": "Taif.apk"
+        "download": "Taif.apk",
+        "ogImage": "/imgs/og/TaifIDE.jpg"
     },
     {
         "name": "نتيجة الثانوية العامة",
@@ -91,7 +98,8 @@
         "imgs": 4,
         "tools": "NextJS JS SCSS Supabase",
         "date": "٢٢ ربيع الاول ١٤٤٧ هـ",
-        "private": true
+        "private": true,
+        "ogImage": "/imgs/og/Natega.jpg"
     },
     {
         "name": "إضافة الف",
@@ -106,7 +114,8 @@
         "videoLink": null,
         "imgs": 2,
         "tools": "JS VScode",
-        "date": "١٧ شعبان ١٤٤٦ هـ"
+        "date": "١٧ شعبان ١٤٤٦ هـ",
+        "ogImage": "/imgs/og/AlifExtension.jpg"
     },
     {
         "name": "InfinityX",
@@ -121,7 +130,8 @@
         "videoLink": "video.mp4",
         "imgs": 5,
         "tools": "HTML CSS JS",
-        "date": "١٢ رمضان ١٤٤٦ هـ"
+        "date": "١٢ رمضان ١٤٤٦ هـ",
+        "ogImage": "/imgs/og/InfinityX.jpg"
     },
     {
         "name": "احمد اسامة",
@@ -136,6 +146,7 @@
         "videoLink": null,
         "imgs": 2,
         "tools": "HTML CSS JS",
-        "date": "١٢ رمضان ١٤٤٦ هـ"
+        "date": "١٢ رمضان ١٤٤٦ هـ",
+        "ogImage": "/imgs/og/AhmedOsama.jpg"
     }
 ]
