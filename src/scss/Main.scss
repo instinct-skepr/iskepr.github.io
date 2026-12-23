@@ -18,8 +18,7 @@ button {
     border: 1px solid #fff5;
 }
 
-/* 100% not 100vw: a 100vw box is 15px wider than the page once a vertical
-   scrollbar exists, which is what put a horizontal scrollbar on every page. */
+/* 100% مش 100vw: 100vw أوسع من الصفحة بـ15px لو فيه سكرول رأسي، وده اللي كان بيعمل سكرول أفقي في كل صفحة. */
 .page {
     width: 100%;
     min-height: 100vh;
@@ -35,6 +34,12 @@ textarea {
 input:focus,
 textarea:focus {
     outline: none;
+}
+
+input:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid #ffffffb3;
+    outline-offset: 3px;
 }
 
 section {
