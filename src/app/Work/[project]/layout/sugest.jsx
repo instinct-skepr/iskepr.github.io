@@ -28,7 +28,7 @@ export default function Sugest({ project }) {
             <TLink
                 href="/Work"
                 title={"• أعمالي"}
-                className="GlassBG !px-10 !py-5 text-1xl font-bold !rounded-full !mt-10"
+                className="GlassBG !px-10 !py-5 text-base font-bold !rounded-full !mt-10"
             >
                 كل من أعمالي
             </TLink>
