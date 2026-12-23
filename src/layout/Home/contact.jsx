@@ -2,18 +2,8 @@
 import Image from "next/image";
 import { useState } from "react";
 import sendTelegramMessage from "@/utils/sendTelegram";
-import Aos from "aos";
-import "aos/dist/aos.css";
-import { useEffect } from "react";
 
 export default function Contact() {
-    useEffect(() => {
-        Aos.init({
-            disable: () =>
-                window.matchMedia("(prefers-reduced-motion: reduce)").matches,
-        });
-    }, []);
-
     const [formData, setFormData] = useState({
         cName: "",
         cEmail: "",
@@ -22,8 +12,6 @@ export default function Contact() {
         cMessage: "",
     });
 
-    // Labels are real <label> elements tied to the inputs, so a screen reader
-    // announces the field instead of nothing.
     const filds = [
         {
             name: "cName",
