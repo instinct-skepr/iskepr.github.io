@@ -3,21 +3,25 @@ import Image from "next/image";
 import Aos from "aos";
 import "aos/dist/aos.css";
 import { useEffect } from "react";
+
 export default function AboutS() {
     useEffect(() => {
-        Aos.init();
+        Aos.init({
+            disable: () =>
+                window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+        });
     }, []);
 
     const quote = [
-        "السَّلَامُ عَلَيْكُمْ، أَنَا مُحَمَّدٌ، مُطَوِّرٌ وَمُصَمِّمُ مَوَاقِعَ",
+        "السَّلَامُ عَلَيْكُمْ، أَنَا مُحَمَّدٌ، مُطَوِّرٌ وَمُصَمِّمُ مَوَاقِعَ",
         "بِاسْتِخْدَامِ Next.js وَتَطْبِيقَاتٍ بِاسْتِخْدَامِ Flutter.",
-        "بَدَأْتُ رِحْلَتِي فِي عَالَمِ الْبَرْمَجَةِ عَامَ ١٤٤٣هـ، لِأَنَّهَا تُـمَكِّنُنِي مِنْ",
-        "تَحْوِيلِ أَفْكَارِي وَخَيَالِي إِلَى شَيْءٍ حَقِيقِيٍّ عَلَى أَرْضِ الْوَاقِعِ.",
+        "بَدَأْتُ رِحْلَتِي فِي عَالَمِ الْبَرْمَجَةِ عَامَ ١٤٤٣هـ، لِأَنَّهَا تُـمَكِّنُنِي مِنْ",
+        "تَحْوِيلِ أَفْكَارِي وَخَيَالِي إِلَى شَيْءٍ حَقِيقِيٍّ عَلَى أَرْضِ الْوَاقِعِ.",
     ];
     return (
         <section className="flex items-center justify-center relative max-md:hidden">
             <div className="flex items-start justify-center relative max-md:!m-5">
-                <div speed={-1}>
+                <div>
                     <Image
                         src="/imgs/me/mecafe.webp"
                         className="rounded-full !ml-10 max-md:hidden"
@@ -42,20 +46,15 @@ export default function AboutS() {
                 >
                     “
                 </p>
-                <div className="text font-medium text-3xl max-md:text-[1.2rem] max-md:w-[85%]">
-                    {quote.map((gom, i) => (
+                {/* One fade for the block. It used to animate word by word,
+                    which fought the scroll and read as flicker. */}
+                <div
+                    className="text font-medium text-3xl max-md:text-[1.2rem] max-md:w-[85%]"
+                    data-aos="fade-up"
+                >
+                    {quote.map((line, i) => (
                         <p key={i} className="!mb-2">
-                            {gom.split(" ").map((w, i) => (
-                                <span
-                                    key={i}
-                                    data-aos="fade-up"
-                                    data-aos-delay={i * 100}
-                                    data-aos-duration="200"
-                                    className="inline-block !mr-1"
-                                >
-                                    {w}{" "}
-                                </span>
-                            ))}
+                            {line}
                         </p>
                     ))}
                 </div>

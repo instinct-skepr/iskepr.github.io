@@ -3,7 +3,6 @@ import Image from "next/image";
 import Footer from "@/components/footer";
 import Contact from "@/layout/Home/contact";
 import links from "@/data/mylinks.json";
-import Loader from "@/components/loader";
 import First from "@/layout/Home/first";
 
 import { useEffect, useRef, useState } from "react";
@@ -11,12 +10,15 @@ import Aos from "aos";
 import "aos/dist/aos.css";
 import AboutS from "@/layout/Home/about";
 import Projects from "@/layout/Home/projects";
-import TLink from "@/components/TLink";
 import Link from "next/link";
+
+const REDUCE_MOTION = "(prefers-reduced-motion: reduce)";
 
 export default function HomeView({ projects }) {
     useEffect(() => {
-        Aos.init();
+        Aos.init({
+            disable: () => window.matchMedia(REDUCE_MOTION).matches,
+        });
     }, []);
 
     const prograss = useRef(null);
@@ -59,7 +61,6 @@ export default function HomeView({ projects }) {
 
     return (
         <div className="Home page">
-            <Loader titles={["الرئيسية"]} />
             <div
                 ref={prograss}
                 className="prograsbar GlassBG flex items-center gap-3 rounded-4xl w-3/4 p-3! fixed bottom-10 right-1/2 translate-x-1/2 z-10"
@@ -81,7 +82,7 @@ export default function HomeView({ projects }) {
 
             <div
                 ref={linksdiv}
-                className="links flex flex-col-reverse gap-2 fixed z-20 right-7 top-[30%] transform translate-y-1/2"
+                className="links flex flex-col-reverse gap-2 fixed z-20 right-7 top-[30%] transform translate-y-1/2 max-md:hidden"
             >
                 {links.map((link, i) => (
                     <a
@@ -98,20 +99,27 @@ export default function HomeView({ projects }) {
             <First />
             <AboutS />
 
-            <section id="projects" className="p-10!">
+            <section id="projects" className="px-5 pt-20 pb-32 max-md:px-4">
                 <h2 className="text-center text-6xl font-bold max-md:text-4xl">
-                    أخر أعمالي
+                    آخر أعمالي
                 </h2>
+                <p className="mx-auto mt-4 max-w-2xl text-center text-lg text-gray-400">
+                    مشاريع بنيتها من الصفر: تطبيقات Flutter، ومواقع Next.js،
+                    وأدوات مفتوحة المصدر.
+                </p>
+
                 <Projects projects={projects} />
-                <div className="flex justify-center w-full">
-                    <TLink
+
+                <div
+                    ref={contactSection}
+                    className="mt-12 flex justify-center"
+                >
+                    <Link
                         href="/Work"
-                        title={"• أعمالي"}
-                        ref={contactSection}
-                        className="GlassBG px-10! py-5! text-1xl font-bold rounded-full!"
+                        className="GlassBG rounded-full px-10 py-4 text-base font-bold"
                     >
-                        المزيد من أعمالي
-                    </TLink>
+                        كل الأعمال
+                    </Link>
                 </div>
             </section>
 
