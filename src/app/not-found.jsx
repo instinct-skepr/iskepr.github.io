@@ -3,18 +3,14 @@ import Link from "next/link";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
 
-/**
- * 404. Uses the site's own shell (header, footer, palette, fonts) instead of
- * the old inline styled-jsx page, which pointed at a font path that no longer
- * existed and rendered the button text with disconnected letters.
- */
+// صفحة 404 بشكل الموقع نفسه: هيدر وفوتر ونفس الخطوط
 export default function NotFound() {
     return (
         <div className="page flex min-h-screen flex-col">
             <Header />
 
             <div className="flex flex-1 flex-col items-center justify-center gap-5 px-6 text-center">
-                <p className="text-7xl font-bold text-gray-600 max-md:text-5xl">
+                <p className="text-7xl font-bold text-gray-400 max-md:text-5xl">
                     404
                 </p>
                 <h1 className="text-3xl font-bold max-md:text-2xl">
