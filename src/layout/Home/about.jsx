@@ -1,17 +1,7 @@
 "use client";
 import Image from "next/image";
-import Aos from "aos";
-import "aos/dist/aos.css";
-import { useEffect } from "react";
 
 export default function AboutS() {
-    useEffect(() => {
-        Aos.init({
-            disable: () =>
-                window.matchMedia("(prefers-reduced-motion: reduce)").matches,
-        });
-    }, []);
-
     const quote = [
         "السَّلَامُ عَلَيْكُمْ، أَنَا مُحَمَّدٌ، مُطَوِّرٌ وَمُصَمِّمُ مَوَاقِعَ",
         "بِاسْتِخْدَامِ Next.js وَتَطْبِيقَاتٍ بِاسْتِخْدَامِ Flutter.",
