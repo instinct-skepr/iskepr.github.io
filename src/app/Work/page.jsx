@@ -12,6 +12,15 @@ export const metadata = {
     title: "أعمالي",
     description:
         "مشاريع محمد سيد: تطبيقات Flutter، ومواقع Next.js، وأدوات مفتوحة المصدر.",
+    alternates: {
+        canonical: "/Work",
+    },
+    openGraph: {
+        title: "أعمالي | محمد سيد",
+        description:
+            "مشاريع محمد سيد: تطبيقات Flutter، ومواقع Next.js، وأدوات مفتوحة المصدر.",
+        url: "/Work",
+    },
 };
 
 export default async function Work() {
