@@ -2,18 +2,21 @@ import { IBM_Plex_Sans_Arabic } from "next/font/google";
 import "@/scss/globals.css";
 import "@/scss/Main.scss";
 import Script from "next/script";
-import { ReactLenis } from "@/utils/lenis";
+import SmoothScroll from "@/components/smoothScroll";
 
+// Only the weights the site actually uses. Every weight here becomes a
+// preloaded woff2 in the critical path, for both the latin and arabic subsets.
 const ibm = IBM_Plex_Sans_Arabic({
     variable: "--font-ibm-sans",
     subsets: ["latin", "arabic"],
-    weight: ["100", "200", "300", "400", "500", "600", "700"],
+    weight: ["400", "500", "700"],
     display: "swap",
 });
 
 const siteUrl = "https://skepr.me";
 const siteName = "محمد سيد | skepr";
 const authorName = "محمد سيد";
+const ogImage = "/imgs/og.jpg";
 
 export const metadata = {
     metadataBase: new URL(siteUrl),
@@ -44,7 +47,11 @@ export const metadata = {
     publisher: siteName,
     category: "technology",
     icons: {
-        icon: "/favicon.ico",
+        icon: [
+            { url: "/favicon.ico", sizes: "any" },
+            { url: "/icon.png", type: "image/png", sizes: "1080x1080" },
+        ],
+        apple: "/icons/apple-touch-icon.png",
     },
     manifest: "/manifest.json",
     alternates: {
@@ -71,9 +78,10 @@ export const metadata = {
         siteName: siteName,
         images: [
             {
-                url: "/imgs/ScreenShot.webp",
+                url: ogImage,
                 width: 1200,
                 height: 630,
+                type: "image/jpeg",
                 alt: "محمد سيد - مطور برمجيات",
             },
         ],
@@ -83,7 +91,7 @@ export const metadata = {
         title: "محمد سيد | Software Developer",
         description:
             "بورتفوليو محمد سيد - تطوير أنظمة الويب وتطبيقات الموبايل بأحدث التقنيات.",
-        images: ["/imgs/ScreenShot.webp"],
+        images: [ogImage],
     },
     verification: {
         google: "WGdu4J0bE4UoQjDqGf2Wao7ZB1y2aKielK_z-fPO8NI",
@@ -110,7 +118,7 @@ export default function RootLayout({ children }) {
                 "image": {
                     "@type": "ImageObject",
                     "@id": "https://skepr.me/#personImage",
-                    "url": "https://skepr.me/imgs/ScreenShot.webp",
+                    "url": "https://skepr.me/imgs/og.jpg",
                     "caption": "محمد سيد"
                 },
                 "jobTitle": "Full-Stack Software Developer",
@@ -161,7 +169,7 @@ export default function RootLayout({ children }) {
                 />
             </head>
             <body className={ibm.variable}>
-                <ReactLenis root>{children}</ReactLenis>
+                <SmoothScroll>{children}</SmoothScroll>
 
                 {GA_ID && (
                     <>
