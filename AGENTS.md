@@ -9,7 +9,7 @@ Reply to the owner in Arabic. Code, paths, commits and technical terms stay in E
 - Everything the site shows about a project comes from `src/data/projects.json` plus that repo's `.skepr_res/` folder. Read the JSON entry before touching a project page.
 - The data layer is one file: `src/lib/projects.js`. Do not resolve project assets anywhere else.
 - Never read: `node_modules/`, `.next/`, `public/imgs/*/` binaries, `package-lock.json`.
-- `src/scss/Main.scss` and `src/scss/globals.css` are the only stylesheets. Tailwind is v4 and configured through PostCSS, there is no `tailwind.config`.
+- Styles live in `src/scss`: `Main.scss` is the entry sheet and imports `components.scss`, `globals.css` sits beside it. Tailwind is v4 and configured through PostCSS, there is no `tailwind.config`.
 
 ## Repository map
 | Path | What |
